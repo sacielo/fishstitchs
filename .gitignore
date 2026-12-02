@@ -1,0 +1,34 @@
+__pycache__/
+# image data and renders stay out of the repo: cube faces are inputs you
+# regenerate, domes are outputs
+*.png
+*.jpg
+*.jpeg
+*.tif
+test_movie_run/
+dome_run/
+# VisIt session state: your machine paths, your plots, not source
+*.session
+*.session.gui
+
+# rendered output lives here (and images are ignored anyway)
+out/
+# The six cube faces are committed on purpose: they are the stitcher real test input,
+# and fishcubeIt.py renders them with the annotations off (axes3D, databaseInfoFlag,
+# legendInfoFlag, userInfoFlag all 0), so they carry no text. Be explicit, one face a
+# line, because a glob would also admit the GUI frames below.
+!input/front0001.png
+!input/back0001.png
+!input/left0001.png
+!input/right0001.png
+!input/top0001.png
+!input/bottom0001.png
+
+# The three 30 deg GUI frames are committed too, annotations left IN on purpose: the axes
+# and the dataset/time text are the best fiducial there is for judging whether a --rect
+# patch is embedded and superposed correctly, and the problem setups behind them are
+# public. Keep the bytes exact: a lossless re-encode saves only 2-16%, not worth
+# rewriting real renders for. debug/mask_text.py strips the text if you ever want that.
+!input/sample30_0001.png
+!input/sample30_0002.jpg
+!input/sample30_0003.png

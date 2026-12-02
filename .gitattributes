@@ -1,0 +1,4 @@
+# real renders are tracked as inputs: never diff or merge them as text
+*.png binary
+*.jpg binary
+*.jpeg binary
